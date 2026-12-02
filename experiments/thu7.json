@@ -1,0 +1,10 @@
+{
+  "note": "Từ thu6 thêm một bản sao FDA cho ảnh synthetic, mượn màu từ ảnh train thật để thu hẹp domain gap về màu sắc và ánh sáng.",
+  "real": 1,
+  "synth": {"count": 100, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {"fliplr": 0.5, "hsv_h": 0.015, "hsv_s": 0.5, "hsv_v": 0.4, "translate": 0.1, "scale": 0.3, "mosaic": 1.0},
+  "offline": {"copies": 1, "style": "fda", "apply_to": "synth"},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

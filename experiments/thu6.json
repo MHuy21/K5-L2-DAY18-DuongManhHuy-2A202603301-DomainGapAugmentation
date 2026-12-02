@@ -1,9 +1,9 @@
 {
-  "note": "Lọc bỏ ảnh synthetic xấu và tạo thêm bản sao FDA mượn màu ảnh train thật cho ảnh mô phỏng để thu hẹp domain gap.",
+  "note": "Từ thu5 chỉ loại 23 ảnh synthetic có nhãn thiếu car; kỳ vọng AP50 car tăng vì model không bị phạt khi phát hiện xe thật.",
   "real": 1,
   "synth": {"count": 100, "exclude": "experiments/synth_exclude.txt"},
   "augment": {"fliplr": 0.5, "hsv_h": 0.015, "hsv_s": 0.5, "hsv_v": 0.4, "translate": 0.1, "scale": 0.3, "mosaic": 1.0},
-  "offline": {"copies": 1, "style": "fda", "apply_to": "synth"},
+  "offline": {},
   "iterations": 400,
   "imgsz": 480,
   "freeze": 10
