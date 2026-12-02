@@ -1,0 +1,87 @@
+{
+  "name": "thu6",
+  "seed": 0,
+  "config": {
+    "note": "Từ thu5 chỉ loại 23 ảnh synthetic có nhãn thiếu car; kỳ vọng AP50 car tăng vì model không bị phạt khi phát hiện xe thật.",
+    "real": 1,
+    "synth": {
+      "count": 100,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.3,
+      "mosaic": 1.0
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 82,
+  "labels": "78c40e3aabd1",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 28,
+        "tp": 14,
+        "fp": 8,
+        "ap50": 58.6,
+        "recall": 50.0,
+        "precision": 63.6
+      },
+      "car": {
+        "support": 111,
+        "tp": 64,
+        "fp": 15,
+        "ap50": 67.3,
+        "recall": 57.7,
+        "precision": 81.0
+      },
+      "all": {
+        "support": 139,
+        "tp": 78,
+        "fp": 23,
+        "ap50": 63.0,
+        "recall": 56.1,
+        "precision": 77.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 99.9,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 98.0
+      }
+    }
+  }
+}
